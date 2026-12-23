@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f9fc">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MOSAIC · 나의 회복 기록</title>
+<style>
+:root{--ink:#1e2d48;--soft:#64748b;--blue:#3869e8;--pale:#edf3ff;--line:#e7ebf1;--bg:#f8f9fc;--muted:#52637c;font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer;border:0;padding:0;background:none;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .17s,color .17s,box-shadow .17s,transform .17s;touch-action:manipulation}button:hover{color:var(--blue)}button:active{transform:scale(.98)}:focus-visible{outline:3px solid #709efa;outline-offset:3px}a{color:var(--blue)}svg{display:block;flex:none}.ico{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}.s16 .ico{width:16px;height:16px}
+.wrap{width:min(1120px,90%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}.logo{font:bold 25px/1 Arial,sans-serif;letter-spacing:.025em;gap:10px;color:#1c2f50}.logo svg{width:36px;height:36px}nav,.tools,.row,.pair,.legend{display:flex;align-items:center}.row{gap:12px;flex-wrap:wrap}.pair{gap:12px;justify-content:space-between}.tools{gap:15px}nav{align-self:stretch;gap:38px}nav button{position:relative;padding:0 6px;height:100%;color:#58657a;font-size:16px}nav button.on{color:var(--blue);font-weight:750}nav button.on:after{content:"";position:absolute;bottom:0;left:0;right:0;background:var(--blue);height:3px;border-radius:5px 5px 0 0}nav .ico{display:none}.mode{font-size:14px;border:1px solid #dfe5ee;border-radius:24px;padding:8px 14px;color:#44536c;gap:8px}.mode .ico:first-child{color:var(--blue);width:18px}.mode .ico:last-child{width:15px}.round{border-radius:50%;width:38px;height:38px;color:#59677e}.round .ico{width:23px;height:23px}.round:hover,.mode:hover,.outline:hover{background:var(--pale)}
+main{padding:32px 0 0;outline:none;min-height:65vh}.hero{border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(105deg,#edf5ff 0%,#e4f2ff 34%,#b6dcff 100%);isolation:isolate}.scenery{position:absolute;bottom:0;right:0;height:100%;width:100%;z-index:-1}.welcome{padding:34px 4.5% 37px}.date{color:#3e65ac;font-weight:650;font-size:15px;gap:8px;font-variant-numeric:tabular-nums}.date .ico{width:18px}.welcome h1{font-size:clamp(34px,3.4vw,44px);line-height:1.26;letter-spacing:-.058em;font-weight:800;margin:13px 0 11px;color:#182f56}.welcome p{font-size:16px;color:#49617f}.welcome .row:last-child{margin-top:25px;gap:17px}.primary,.outline,.tint{font-size:15px;padding:13px 21px;min-height:48px;border-radius:14px;line-height:1.45;font-weight:700}.primary{background:var(--blue);color:white;box-shadow:0 4px 9px #2453ba18}.primary:hover{background:#2859d0;color:white;box-shadow:0 5px 13px #2453ba30}.welcome .primary{font-size:16px;padding:15px 23px;gap:20px}.time{display:inline-flex;align-items:center;gap:5px;color:#516b8c;font-weight:500;font-size:14px}.tint{background:var(--pale);color:#315fd4}.tint:hover{background:#dce8ff}.outline{background:white;border:1px solid #dde3ec;color:#475977}
+.grid{display:grid;grid-template-columns:1.14fr 1fr;gap:24px;margin:24px 0}.card{background:white;border:1px solid var(--line);border-radius:24px;padding:27px 30px;box-shadow:0 3px 12px #22385d04}.title{display:flex;align-items:center;gap:10px}.title>.ico{color:var(--blue);width:24px;height:24px;stroke-width:2}.spark>.ico{color:#ed9954;fill:#ffcc80}h2{font-size:21px;line-height:1.45;letter-spacing:-.05em}h3{font-size:18px;letter-spacing:-.04em}.link{color:var(--soft);font-size:14px;gap:3px;font-weight:550;min-height:32px;flex-shrink:0}.link .ico{width:16px}.blue{color:var(--blue)}.tag{display:inline-flex;font-weight:650;color:#50617b;background:#f1f4f8;padding:3px 9px;border-radius:8px;font-size:12px;align-items:center;gap:4px}.chart{display:flex;flex-direction:column}.chart figure{display:grid;place-items:center;flex:1}.radar{width:100%;max-height:269px;overflow:visible}.legend{justify-content:center;gap:22px;font-size:14px;color:var(--muted);font-weight:500}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:10px;height:10px;background:#4e80f6;border-radius:50%}.legend span+span i{background:#b7c1d2}.art{border-radius:16px;width:100%;overflow:hidden;height:142px;margin:20px 0 17px;display:grid;place-items:center}.art svg{height:100%;width:100%;min-height:0}.feature h3{font-size:20px}.feature p,.muted{color:var(--soft);font-size:15px;line-height:1.7}.feature p{margin:5px 0 13px}.go{font-size:15px;color:var(--blue);gap:7px;min-height:32px}.go:hover{color:#164cae}.wide{width:100%}.banner{display:flex;align-items:center;gap:16px;padding:23px 30px;text-align:left}.banner .txt{flex:1}.banner p{font-size:14px;color:var(--soft);font-weight:450}.badge{display:grid;place-items:center;border-radius:15px;background:var(--pale);width:48px;height:48px;flex:none;color:var(--blue)}.badge .ico{width:24px;height:24px}footer{display:flex;justify-content:space-between;gap:12px;padding:26px 0 36px;color:#69788e;font-size:13px;flex-wrap:wrap}footer button{font-size:13px}
+.narrow{max-width:760px;margin:0 auto}.intro{margin:14px 0 25px}.intro h1{font-size:32px;letter-spacing:-.055em;margin-bottom:6px}.stack{display:grid;gap:18px}.stack>*{min-width:0}.small{font-size:13px;color:var(--soft)}.note,.notice{border-radius:16px;padding:17px 20px;font-size:15px;color:#34548d;background:var(--pale)}.notice{background:#fff3e8;color:#864325;line-height:1.7}.notice strong{display:block;margin-bottom:5px}.notice a{color:inherit}.notice:empty{display:none}.progress{height:6px;border-radius:6px;background:#eef2f7;margin:15px 0 26px}.progress div{height:100%;border-radius:6px;background:var(--blue)}
+.question{display:grid;gap:11px}.question+.question{margin-top:24px}.prompt{font-size:20px;font-weight:700;line-height:1.55;display:block}.opts{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}.opt{border-radius:13px;padding:12px 17px;border:1px solid #dae1ec;color:#465771;font-size:15px;font-weight:550;background:white}.opt:hover{background:#f5f8ff}.opt[aria-pressed=true]{border-color:#5c83ef;background:var(--pale);color:#295bda;box-shadow:inset 0 0 0 .5px #5c83ef}.days{display:grid;grid-template-columns:repeat(8,1fr)}.days .opt{padding:14px 0}.field{display:block;margin-top:12px;font-size:15px;color:#50607c;font-weight:600}input,textarea,select{border-radius:12px;padding:13px 14px;border:1px solid #dae1ec;width:100%;margin-top:6px;background:#fcfdff;font-size:16px;font-weight:450}textarea{resize:vertical;min-height:85px;display:block}input[type=number]{max-width:150px;margin-right:10px}.bottom{margin-top:28px;border-top:1px solid var(--line);padding-top:20px;display:flex;gap:12px;align-items:center;justify-content:space-between}.error{color:#ad3f39;font-size:14px}.error:not(:empty){margin-top:16px}.break{height:1px;background:var(--line);margin:20px 0}.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}.tbl th,.tbl td{padding:11px 5px;border-bottom:1px solid #edf0f5}.tbl td,.tbl th:not(:first-child){text-align:right}.tbl td:last-child{color:#2e60dc;font-weight:650}.tbl th{font-weight:550;color:var(--muted)}.copy{white-space:pre-wrap;line-height:1.85;font-size:15px}.activity{display:grid;grid-template-columns:142px 1fr auto;align-items:center;text-align:left;gap:20px;padding:18px}.activity .art{height:108px;margin:0}.activity h3{margin:3px 0}.activity .muted{font-weight:400;font-size:14px}.activity:hover,.banner:hover,.choice:hover{border-color:#afc7ff}.choice{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:13px;padding:13px 16px;width:100%;font-size:15px}.choice.active{color:var(--blue);background:var(--pale)}.danger{color:#b34242}dialog{background:white;color:inherit;border:0;border-radius:24px;width:min(480px,92vw);max-height:88dvh;padding:26px;box-shadow:0 24px 100px #10234b25}dialog::backdrop{background:#172c4d66;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}dialog .stack{gap:12px;margin-top:14px}#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#1e2d48;color:white;border-radius:16px;padding:13px 24px;font-size:14px;width:max-content;max-width:90%;z-index:9;box-shadow:0 6px 20px #22385d20}#toast:empty{display:none}.empty{display:grid;place-content:center;text-align:center;justify-items:center;gap:15px;min-height:260px}.hidden{display:none!important}
+@media(max-width:1020px){nav{gap:20px}.wrap{width:93%}.grid{gap:16px;grid-template-columns:1.1fr 1fr}.card{padding:22px}.welcome{padding:30px 4%}.scenery{width:105%;right:-6%}.tools{gap:8px}.art{height:125px}.logo{font-size:22px}.title{gap:7px}h2{font-size:19px}}
+@media(max-width:800px){.wrap{width:calc(100% - 36px)}.bar{height:66px;gap:5px}nav{position:fixed;bottom:0;left:0;right:0;z-index:5;justify-content:space-around;background:white;padding:8px 0 calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid var(--line);gap:0}nav button{font-size:12px;flex-direction:column;height:50px;gap:4px;width:25%}nav button.on:after{display:none}nav .ico{display:block;width:22px;height:22px}body{padding-bottom:calc(67px + env(safe-area-inset-bottom))}main{padding-top:18px}.grid{grid-template-columns:1fr;margin:16px 0}.scenery{width:118%;right:-13%}.welcome h1{font-size:32px}.welcome p{font-size:14px}.time{display:none}.welcome .primary{padding:13px 18px;font-size:15px;gap:12px}.radar{height:auto;max-height:255px}.art{height:150px}.intro h1{font-size:27px}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.bar{height:62px}.logo{font-size:20px;gap:6px}.logo svg{width:29px}.mode{font-size:12px;padding:6px 10px;gap:5px}.mode .ico:first-child{width:15px}.tools{gap:4px}.hero{border-radius:22px;background:linear-gradient(160deg,#eaf4ff 10%,#bedfff)}.welcome{padding:23px 22px 0}.date{font-size:13px;gap:6px}.date .ico{width:16px}.welcome h1{font-size:clamp(28px,7.7vw,34px);margin:10px 0 8px}.welcome p{font-size:13px}.welcome .row:last-child{margin-top:17px}.scenery{width:150%;height:auto;right:-4%;bottom:-1px}.hero{padding-bottom:37vw}.welcome .primary{font-size:14px;min-height:44px;padding:11px 16px;border-radius:12px}.card{border-radius:19px;padding:19px}.link{font-size:13px}.title>.ico{width:21px;height:21px}.title{gap:6px}.title h2{font-size:18px}.tag{font-size:11px;padding:2px 6px}.pair{gap:6px}.chart figure{margin:10px -8px}.legend{font-size:13px}.feature .art{margin:14px 0;height:120px}.feature h3,.prompt{font-size:18px}.feature p,.muted{font-size:14px}.banner{gap:12px}.banner h3{font-size:16px}.banner p{font-size:13px}.days{grid-template-columns:repeat(4,1fr)}.opt{font-size:14px;padding:11px 13px}.activity{grid-template-columns:82px 1fr;gap:12px;padding:13px}.activity .art{height:85px}.activity h3{font-size:16px}.activity>.ico{display:none}.activity .muted{font-size:13px}.stack{gap:14px}.tbl{font-size:13px}.tbl th,.tbl td{padding:10px 2px}.bottom{gap:6px}.primary,.outline,.tint{font-size:14px;padding:12px 15px}.small{font-size:12px}dialog{padding:20px}footer{padding:20px 3px}h2{font-size:18px}}
+@media print{header,footer,button,#toast,.noPrint{display:none!important}body{background:white;padding:0}.card{box-shadow:none;break-inside:avoid}}
+main:focus-visible{outline:0}.title h2{display:flex;align-items:center;gap:8px}
+.hero .scenery{pointer-events:none}
+.radar{margin:10px 0}
+.chart .legend{margin-top:2px}
+@media(max-width:620px){.chart figure{margin:5px -6px}.chart figure .radar{max-height:191px;margin:0}.chart .legend{margin-top:0}}
+.chart>.pair{flex-wrap:wrap}
+@media(min-width:801px) and (max-width:899px){.chart .title h2{font-size:17px;gap:4px}.chart .link{font-size:12px}.chart .pair{gap:5px}.chart .title>.ico{width:20px}.chart .title{gap:5px}.chart .tag{padding:2px 5px}.scenery{width:114%;right:-11%}}
+@media(max-width:345px){.chart.card{padding:17px 13px}.chart .title .tag{display:none}}
+@media(max-width:620px){.hero{padding-bottom:40vw}.radar{margin:2px 0}.title h2{gap:5px}.chart .pair{gap:2px}}
+@media(max-width:370px){.chart .title h2{font-size:16px}.chart .link{font-size:12px}.chart .title>.ico{display:none}.logo{font-size:18px}.mode{padding:6px 8px}.chart .pair{gap:4px}}
+.quilt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr);gap:5px;margin:20px 0 14px;flex:1}
+.piece{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;text-align:left;min-height:113px;background:var(--wash);color:var(--tone);padding:15px 16px;border-radius:7px;line-height:1.35}
+.piece:first-child{border-top-left-radius:20px}.piece:nth-child(3){border-top-right-radius:20px}.piece:nth-child(4){border-bottom-left-radius:20px}.piece:last-child{border-bottom-right-radius:20px}
+.piece svg{position:absolute;right:0;bottom:0;width:52%;max-width:108px;z-index:-1;transition:transform .25s;transform-origin:right bottom}
+.piece span{font-size:14px;font-weight:600}.piece b{font-weight:750;font-size:23px;letter-spacing:-.05em}.piece:nth-child(n+5) b{font-size:20px}
+.piece:hover,.piece:focus-visible{color:var(--tone);box-shadow:inset 0 0 0 2px var(--accent)}
+.piece:hover svg{transform:scale(1.07)}.piece:focus-visible{z-index:1}
+.quiltFoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.quiltFoot .link{color:var(--blue)}
+.switchView{font-weight:550;font-size:14px;gap:5px;color:var(--muted);min-height:32px}.switchView .ico{width:17px;height:17px}
+.mini{display:inline-grid;grid-template-columns:repeat(3,1fr);gap:2px;width:33px;flex:none;vertical-align:middle}
+.mini i{aspect-ratio:1;border-radius:2px;background:var(--accent)}.mini i.waiting{background:#e3e9f1}
+.mini i.current{background:var(--wash);box-shadow:inset 0 0 0 2px var(--accent)}
+.chart .mini{width:27px}.chart .title{gap:9px}
+.stepTitle{display:flex;align-items:center;gap:12px;font-weight:700}.stepTitle .mini{width:48px;gap:3px}.stepTitle .mini i{border-radius:4px}
+.swatch{display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:3px;margin-right:7px}
+.fragment{position:relative;padding:18px;background:var(--wash);color:var(--tone);border-radius:16px;overflow:hidden}.fragment svg{position:absolute;right:0;bottom:0;width:85px}.fragment strong{font-size:24px;display:block}
+.fragment small{font-size:14px;font-weight:550}.chart .legend{margin-bottom:8px}.chart .radar{max-height:230px}
+@media(max-width:1020px){.piece{padding:14px 12px}.piece span{font-size:13px}.piece svg{width:50%}.piece:nth-child(n+5) b{font-size:18px}.chart .title{gap:6px}}
+@media(max-width:620px),(min-width:801px) and (max-width:899px){
+ .quilt{gap:4px;margin:14px 0 8px}.piece{min-height:92px;padding:10px;gap:4px}.piece span{font-size:12px}.piece b{font-size:19px}.piece:nth-child(n+5) b{font-size:16px}.piece svg{width:51%;max-width:60px}
+ .switchView{font-size:12px;gap:3px}.chart .mini{width:22px}.quiltFoot .small{font-size:12px}.chart .title h2{font-size:17px}
+}
+@media(max-width:370px){.chart .title h2{font-size:15px}.chart .mini{width:18px;gap:1px}.chart .switchView .ico{display:none}.piece{padding:10px 7px}.piece span{font-size:11px}.piece:nth-child(n+5) b{font-size:14px}.quiltFoot .small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.piece svg{transition:none}}
+</style></head>
+<body>
+<header><div id="bar" class="wrap bar"></div></header>
+<main tabindex="-1" id="app" class="wrap"></main>
+<footer class="wrap"><span>MOSAIC · 회복을 돕는 기록용 예시이며 진단이나 치료를 대신하지 않아요.</span><div class="row"><button data-do="help">도움말</button><button data-do="settings">개인정보 및 저장</button></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog><div role="status" id="toast"></div>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const icons={
+home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
+pen:'M11 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M17 3a2.8 2.8 0 1 1 4 4L11 17l-5 1 1-5Z',
+leaf:'M20 3C16 6 8 2 5 9a8 8 0 1 0 15 5c1-4 1-8 0-11ZM3 22l12-12',
+book:'M12 6Q8 3 2 5v15q5-2 10 1 5-3 10-1V5q-6-2-10 1v15',
+layers:'M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
+down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',left:'m15 6-6 6 6 6',arrow:'M4 12h16m-7-7 7 7-7 7',close:'m6 6 12 12M6 18 18 6',check:'m4 12 5 5L20 6',
+gear:'M10 2h4l.7 2.4 2 .9 2.3-1.1 2.8 2.9-1.1 2.2.8 2.1 2.1.6v3l-2.5.8-.9 2 1 2.2-2.7 2.7-2.2-1.1-2 .8-.7 2.3h-3.5l-.8-2.5-2-.8-2.2 1-2.7-2.7 1-2.2-.8-2L.2 15v-3.4l2.4-.8.9-2-1.1-2.3 2.8-2.7 2.3 1.1 1.9-.7ZM15.8 13.2a3.9 3.9 0 1 1-7.8 0 3.9 3.9 0 1 1 7.8 0',
+calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18',
+clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+chart:'M4 19v-6m7 6V5m7 14V9',spark:'M10 5C11.4 11 12 12 18 13.5 12 15 11 16 10 22 8.5 16 8 15 2 13.5 8 12 9 11 10 5ZM19 2q.5 3.5 4 4-3.5.5-4 4-.5-3.5-4-4 3.5-.5 4-4Z',
+heart:'M12 21C9 18 2 14 2 8.6A5.6 5.6 0 0 1 12 5a5.6 5.6 0 0 1 10 3.6C22 14 15 18 12 21Z'}
+const icon=k=>`<svg class="ico" viewBox="${k==='gear'?'-1 0 26 26':'0 0 24 24'}" aria-hidden="true"><path d="${icons[k]}" ${k==='chart'?'style="stroke-width:3.5"':''}/></svg>`
+const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#467af3" d="M2 2h8q9 0 9 9v8h-8q-9 0-9-9Z"/><path fill="#ffb941" d="M21 19v-8q0-9 9-9h8v8q0 9-9 9Z"/><path fill="#57b99c" d="M2 38v-8q0-9 9-9h8v8q0 9-9 9Z"/><path fill="#ff8c71" d="M21 21h8q9 0 9 9v8h-8q-9 0-9-9Z"/></svg>'
+
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+function flower(x,y,s=1,c='white'){
+ return `<g transform="translate(${x} ${y}) scale(${s})">${repeat(5,i=>`<ellipse cy="-5" rx="3.7" ry="5" transform="rotate(${i*72})" fill="${c}"/>`)}<circle r="3.4" fill="#ffb432"/></g>`
+}
+function hillArt(){
+const tree=(x,y,s,c,t)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="${c}" d="M0-92C-21-92-31-46-28-29S-9-8 3-9Q35-9 28-47C24-68 19-92 0-92Z"/><path d="M0 0v-54M0-25l-13-14M0-37l11-12" stroke="${t}" stroke-width="3" stroke-linecap="round" fill="none"/></g>`
+const cloud=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0Q2-12 23-13C30-39 64-39 71-14Q92-20 98-7Q113-7 117 0Z" fill="#fff" opacity=".91"/>`
+return `<svg class="scenery" viewBox="0 0 1120 338" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".26" stop-color="white" stop-opacity="0"/><stop offset=".55" stop-color="white"/></linearGradient>
+<mask id="haze"><rect width="1120" height="340" fill="url(#fade)"/></mask>
+<linearGradient id="body" x2="0.3" y2="1"><stop stop-color="#fff"/><stop offset=".8" stop-color="#fffdf4"/><stop offset="1" stop-color="#f5e9d8"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<g mask="url(#haze)">
+<circle cx="945" cy="83" r="43" fill="#ffcf57"/><g fill="none" stroke="#ffbc3c" stroke-linecap="round" stroke-width="4">${repeat(11,i=>`<path transform="rotate(${360*i/11} 945 83)" d="M945 28v-9"/>`)}</g>
+${cloud(485,115,.77)}${cloud(654,69,1)}${cloud(980,123,1.25)}
+<path d="M546 62q9-2 13 6 1-9 11-12m30 30q7-1 10 5 1-7 8-9" stroke="#567eb2" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M258 220Q421 123 566 173T819 167T1120 123V338H250Z" fill="#accefa"/>
+<path d="M372 238Q485 211 598 156T812 179T1120 155V338H372Z" fill="#8ebcee"/>
+<path d="M240 196C424 137 552 168 726 220Q855 246 1120 180V338H240Z" fill="#9ad1c7"/>
+<path d="M488 268Q708 225 853 181Q1037 118 1120 165V338H488Z" fill="#a9d792"/>
+${tree(974,189,.68,'#57ae90','#418076')}${tree(1015,189,1.12,'#408c79','#32695d')}${tree(1056,185,.82,'#65b28b','#3a826e')}
+<path d="M309 211Q519 160 765 232T1120 254V338H309Z" fill="#b8df93"/>
+${tree(552,225,.67,'#5daf8b','#438772')}${tree(596,230,1.03,'#479b81','#327060')}
+<path d="M318 277Q524 205 718 242C895 250 995 141 1120 183V342H318Z" fill="#81c594"/>
+<path d="M315 253Q461 200 687 254Q889 285 1120 207V342H315Z" fill="#a9d980"/>
+<path d="M929 202C848 216 959 231 859 244S691 266 586 339H898C897 316 820 296 839 278S977 245 921 222Q904 212 945 201Z" fill="#fff1ca"/>
+<g fill="#69b579">${repeat(28,i=>`<ellipse cx="${462+i*24}" cy="${i%3*14+256+Math.sin(i)*12}" rx="4" ry="1.8"/>`)}</g>
+<g fill="#5db285"><path d="M430 340Q428 315 478 318C433 257 502 256 525 297C500 209 576 222 570 293C616 235 655 288 602 321Q647 311 654 340Z"/><path d="M930 342Q904 296 966 310C920 255 977 232 1015 291C1017 184 1092 198 1069 278Q1110 199 1140 225V342Z"/></g>
+<path fill="#368e78" d="M1041 340q-87-53-20-50l34 20q-37-88 28-46l11 29q9-55 38-51v98ZM446 340q-8-61 61-18-21-68 34-33l20 32q43-58 50 19Z"/>
+${[[488,274,1],[629,310,1.2],[590,300,.7,'#ffdc56'],[557,321,1.5],[692,277,.76],[954,282,.85],[1002,321,1.46],[1056,274,1.3],[1089,303,.92,'#ffdf63'],[910,307,1.2,'#ffda46'],[990,253,.7],[653,254,.67]].map(a=>flower(...a)).join('')}
+</g><g transform="translate(796 205) rotate(-6)">
+<ellipse cx="-9" cy="83" rx="81" ry="9" fill="#95794c" opacity=".18" transform="rotate(6)"/>
+<path d="M-22 47q-6 27-28 24M15 49l13 27q9 1 18-4" stroke="#34435b" stroke-width="10" fill="none" stroke-linecap="round"/>
+<rect x="-89" y="-21" width="58" height="74" rx="22" fill="#ee8544"/><rect x="-95" y="2" width="41" height="42" rx="13" fill="#ffa75e"/><path d="M-94 13h25" stroke="#e77b3e" stroke-width="4"/>
+<path d="M-3-46q-1-20 10-35" fill="none" stroke="#408965" stroke-width="5"/>
+<path d="M0-68Q-31-66-30-92Q-3-95 0-68" fill="#66b968"/><path d="M2-72Q3-105 39-100Q33-72 2-72" fill="#3fa16c"/>
+<path d="M-52-29C-48-81 25-93 42-42C88-47 98 3 73 23C84 54 45 73 19 60Q-1 72-25 59C-70 70-86 27-68 9Q-80-16-52-29" fill="url(#body)"/>
+<path d="M-61 0Q-41 24-7 18Q19 30 62 12L60 24Q-4 49-66 14Z" fill="#ff9b43"/>
+<path d="M-40 3Q-83-14-107-6L-95 5l-13 9q41 7 65 0" fill="#ffab44"/>
+<path d="M-31 17q-31 3-36 17t16 11q23-1 28-21M60 26q22 3 37-16 6-16-15-12L65 7" fill="#fffdf5"/>
+<g fill="#263958"><ellipse cx="-9" cy="-16" rx="4.2" ry="6.4"/><ellipse cx="38" cy="-16" rx="4.2" ry="6.4"/></g><path d="M7-10q7 11 15 0" stroke="#263958" stroke-width="3.5" stroke-linecap="round" fill="none"/><g fill="#ffb5a0"><ellipse cx="-23" cy="-4" rx="10" ry="5.5"/><ellipse cx="52" cy="-4" rx="10" ry="5.5"/></g></g>
+<path d="M660 172c-26-7-13-30 1-8 6-22 20-13 11 1q-8 7-12 7" fill="#ff965a"/><path d="M657 177q-19 25-40 17t-15-17q14-5 8 7" stroke="white" stroke-dasharray="4 6" stroke-linecap="round" stroke-width="2" fill="none"/>
+<rect width="1120" height="340" filter="url(#grain)" mask="url(#haze)" opacity=".1" style="mix-blend-mode:multiply" /></svg>`
+}
+const palette=['#ffefd8','#edeaff','#e5efff','#e1f5ef','#ffeedc']
+function art(i){
+const motifs=[
+'<path d="M-51 0h102Q46 43 0 43T-51 0Z" fill="#f19656"/><ellipse rx="51" ry="15" fill="#ffe0a9"/><ellipse rx="43" ry="11" fill="#ffba40"/><path d="M-19-22q-12-7 0-19m23 19q-12-7 0-19m21 19q-12-7 0-19" stroke="#dd9855" stroke-width="4" fill="none"/>',
+'<circle r="42" fill="#b8a0e5"/><path d="M-8-22Q-32-36-31-9T-8 23Q47-6 18-25 5-33-8-22" fill="white"/><circle cx="8" cy="-6" r="36" stroke="#7661b1" stroke-width="6" fill="#e7e5ff" fill-opacity=".6"/><path d="M32 21 54 44" stroke="#7661b1" stroke-width="11" stroke-linecap="round"/>',
+'<g transform="rotate(-10)"><rect x="-60" y="-40" width="120" height="84" rx="10" fill="#6c99ed"/><path d="M-58-36 0 10 58-36" fill="#a2c2ff"/><path d="M0-5C-18-26-34 1 0 19C34 1 18-26 0-5" fill="#fff3cc"/></g>',
+'<rect x="-35" y="-45" width="70" height="94" rx="9" fill="#5db69f"/><rect x="-29" y="-38" width="58" height="81" rx="6" fill="white"/><path d="M0-30v25m-12-12h24M-17 11h34m-34 13H5" fill="none" stroke-width="6" stroke="#65baa2" stroke-linecap="round"/>',
+`<g transform="translate(0 7) rotate(-6)"><path d="M-82-37Q-47-43 0-30Q40-43 83-37V37Q39 30 0 44Q-37 31-82 37Z" fill="#e68247"/><path d="M-76-38Q-34-47 0-32Q34-47 76-38V31Q32 24 0 39Q-36 25-76 31Z" fill="#ffdaa0"/><path d="M-72-44Q-34-53 0-36V34Q-37 17-72 26" fill="#fffdf4"/><path d="M72-44Q34-53 0-36V34Q37 17 72 26" fill="#fff9ea"/><path d="M0-34v66" stroke="#eedabc" stroke-width="3"/><path d="M-36-21C-54-38-66-14-36 2C-6-14-18-38-36-21" fill="#ff956e"/><path d="M-56 9q17-3 34 2m38-31q16-6 40-5M16-7q14-6 41-5M16 6q19-6 34-5" stroke="#e6ccac" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-20 30v18l6-4 6 6V33" fill="#ef8b5e"/></g><g transform="translate(67 -7) rotate(33)"><rect x="-6" y="-46" width="12" height="77" rx="3" fill="#7192dc"/><path d="M-6 31h12L0 46" fill="#efb371"/><path d="M-2 41h4l-2 6" fill="#384e7b"/><path d="M-6-38H6" stroke="white" stroke-width="4"/></g>`]
+return `<div class="art" style="background:${palette[i]}"><svg viewBox="-205 -72 410 144" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+<ellipse cy="46" rx="115" ry="7" fill="#9b6742" opacity=".1"/>
+<g transform="translate(-101 12) rotate(-22)"><path d="M0 30Q-9 4 3-27" stroke="#5a9c76" stroke-width="3" fill="none"/><path d="M-3 16Q-32 15-29-11Q-3-9-3 16M-3 7Q14 6 18-14Q-3-15-3 7" fill="#72b491"/>${flower(2,-28,1.75)}</g>
+<g transform="translate(97 22) rotate(25)"><path d="M0 23Q-22 12-16-6Q-1-3 0 23M0 23Q-1-9 23-16Q28 15 0 23" fill="#61a789"/>${flower(18,-17,1.4,'#ffb942')}</g>
+<path d="M-144-15q-1 11-10 12 9 2 10 12 1-10 10-12-9-1-10-12M105-50q-1 11-10 12 9 2 10 12 1-10 10-12-9-1-10-12M148 11q-1 8-8 9 7 1 8 9 1-8 8-9-7-1-8-9" fill="#f7ad39"/>
+<g fill="white"><circle cx="-78" cy="-47" r="4"/><circle cx="137" cy="-18" r="4"/><circle cx="-144" cy="32" r="3"/></g>${motifs[i]}</svg></div>`
+}
+const metrics=['제한하려는 생각','실제 식사 제한','통제상실 경험','보상행동','체중·체형의 영향','일상생활 지장']
+const levels=['없음','조금','보통','많이','매우 많이']
+const types=['스스로 구토함','약물 오용','식사를 거르거나 단식함','과도하게 운동함','기타 보상행동']
+const focus=['식사 제한','통제상실 경험','보상행동','체중·체형에 대한 생각','일상생활','아직 모르겠어요']
+const contexts=['일정이 바빴어요','식사 간격이 길었어요','갈등이 있었어요','피곤했어요','불안했어요','잘 모르겠어요']
+const readiness=['지금은 돌아보고 싶어요','변화를 고민하고 있어요','작게 시도해 보고 싶어요','이미 시도하고 있어요']
+const titles=['식사를 방해한 상황 살펴보기','통제감을 잃은 순간 돌아보기','식후 대처 카드 만들기','식후 부담과 몸 상태 기록하기','나를 바라보는 기준 넓히기']
+const desc=['식사가 어려웠던 이유와 필요한 도움을 찾아봐요.','그때의 상황과 몸, 마음의 느낌을 살펴봐요.','부담을 느낄 때 떠올릴 말이나 연락할 사람을 정해요.','진료 때 이야기하고 싶은 내용을 정리해요.','체중과 체형 외에 나에게 소중한 가치를 찾아봐요.']
+const cases=['식사를 자주 제한한 주','통제상실을 경험한 주','통제상실과 보상행동이 있었던 주','통제상실 없이 보상행동이 있었던 주','행동이 줄어도 자기평가 부담이 남은 주']
+const records=[[[5,4,1,0,2,3],[6,5,0,0,2,3]],[[3,2,2,0,2,2],[3,1,4,0,2,3]],[[4,2,2,2,3,2],[4,2,4,3,3,3]],[[3,1,0,2,2,2],[4,1,0,3,3,2]],[[6,5,3,4,4,3],[5,2,2,1,4,2]]]
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const day=(n=0,d=new Date())=>{let a=typeof d==='string'?new Date(d+'T12:00:00'):new Date(d);a.setDate(a.getDate()+n);return [a.getFullYear(),a.getMonth()+1,a.getDate()].map(v=>String(v).padStart(2,'0')).join('-')}
+const short=d=>Number(d.slice(5,7))+'월 '+Number(d.slice(8))+'일'
+const range=d=>short(day(-6,d))+' – '+short(d)
+const empty=()=>({weeks:[],initial:null,acts:[]})
+const key='mosaic-private-v1:'+location.pathname
+let personal=empty(),keep=false
+try{const raw=localStorage.getItem(key);if(raw){let saved=JSON.parse(raw);if(Array.isArray(saved.weeks)&&Array.isArray(saved.acts)){personal=saved;keep=true}}}catch{}
+function persist(){
+ if(!keep)return true
+ try{localStorage.setItem(key,JSON.stringify(personal));return true}
+ catch{keep=false;alert('브라우저에 저장하지 못했어요. 지금 페이지에서만 기록을 확인할 수 있어요.');return false}
+}
+function example(i){return {initial:null,acts:[],weeks:records[i].map((v,j)=>({d:day(j?0:-7),v,types:v[3]?[i===3?types[0]:types[3]]:[],hard:focus[[0,1,1,2,3][i]],target:focus[[0,1,2,2,3][i]],context:[contexts[i]],ready:readiness[2]})).reverse()}}
+const samples=cases.map((_,i)=>example(i))
+let demo=keep?-1:4,page='home',draft=null,position=0,detailIndex=0,act=0,activityDraft={},timer
+const isDemo=()=>demo>=0
+const db=()=>isDemo()?samples[demo]:personal
+const latest=()=>db().weeks[0]
+const prior=w=>db().weeks.find(p=>p.d<=day(-7,w.d))
+const isLast=(w,p)=>p&&day(-7,w.d)===p.d
+const action=(doIt,label,cls='primary')=>`<button class="${cls}" data-do="${doIt}">${label}</button>`
+const more=(a,s)=>action(a,s+icon('right'),'link')
+const tag=s=>`<span class="tag">${s}</span>`
+const card=(s,c='')=>`<section class="card ${c}">${s}</section>`
+const pair=(a,b)=>`<div class="pair">${a}${b}</div>`
+const row=s=>`<div class="row">${s}</div>`
+const muted=s=>`<p class="muted">${s}</p>`
+const note=s=>`<div class="note">${s}</div>`
+const intro=(t,s)=>`<div class="intro"><h1>${t}</h1>${muted(s)}</div>`
+const narrow=s=>`<div class="narrow"><div class="stack">${s}</div></div>`
+const title=(k,s)=>`<div class="title ${k==='spark'?'spark':''}">${icon(k)}<h2>${s}</h2></div>`
+const exampleTag=()=>isDemo()?tag('예시'):''
+function toast(s){clearTimeout(timer);$('toast').textContent=s;timer=setTimeout(()=>$('toast').textContent='',3000)}
+function modal(t,s){$('modal').innerHTML=pair(`<h2 id="dialogTitle">${t}</h2>`,'<button class="round" aria-label="닫기" data-do="close">'+icon('close')+'</button>')+'<div class="stack">'+s+'</div>';$('modal').showModal()}
+function header(){
+ const nav=[['home','홈','home'],['week','주간 기록','pen'],['activities','회복 활동','leaf'],['history','내 기록','book']]
+ const active=page==='detail'||page==='summary'?'history':page==='activity'?'activities':page==='initial'?'week':page
+ $('bar').innerHTML=action('home',logo+'MOSAIC','logo')+'<nav aria-label="주 메뉴">'+nav.map(([a,s,k])=>`<button data-do="${a}" ${a===active?'class="on" aria-current="page"':''}>${icon(k)}${s}</button>`).join('')+'</nav><div class="tools">'+action('mode',icon('layers')+(isDemo()?'예시 모드':'내 기록 모드')+icon('down'),'mode')+'<button class="round" data-do="settings" aria-label="설정">'+icon('gear')+'</button></div>'
+}
+function value(w,i){return i<4?w.v[i]+(i<2?'일':'회'):levels[w.v[i]]}
+// The palette identifies domains. Neither color nor tile size encodes severity.
+const pieces=[
+ ['제한 생각','#e2edff','#345896','#719bf4',
+  '<path fill="#adcaff" d="M0 80A50 50 0 0 1 50 30V80Z"/><path fill="#709af5" d="M54 80V55A46 46 0 0 1 100 9V80Z"/><path fill="#8bb3ff" d="M50 26A26 26 0 0 1 24 0H50Z"/><circle cx="68" cy="14" r="10" fill="#fff"/>'],
+ ['식사 제한','#dff5eb','#236756','#49b58d',
+  '<path fill="#86d1ad" d="M51 80C18 80 1 61 1 29C34 29 51 46 51 80Z"/><path fill="#47b38e" d="M55 80Q55 30 105 30Q105 80 55 80Z"/><path fill="#6bc6a2" d="M54 52Q54 3 100 3Q100 26 80 30Q63 35 54 52"/><circle fill="#fff" cx="38" cy="15" r="11"/>'],
+ ['통제상실','#fff1d1','#86571d','#f8b338',
+  '<path fill="#ffda80" d="M14 82L5 59 29 53 21 30 47 33 49 9 70 22 83 0 100 20V82Z"/><circle cx="85" cy="81" r="51" fill="#ffb73c" stroke="#fff1d1" stroke-width="4"/><circle cx="86" cy="82" r="25" fill="#ffe79f"/>'],
+ ['보상행동','#efe9ff','#62499b','#9b84e4',
+  '<path fill="#cab8ff" d="M5 80Q31 80 47 42T100 5V80Z"/><path d="M29 80C63 74 52 27 100 27V80Z" fill="#aa92ed" stroke="#efe9ff" stroke-width="4"/><path d="M49 82C79 68 68 50 103 50V82Z" fill="#8e78d6" stroke="#efe9ff" stroke-width="4"/><circle fill="#b8a5f6" cx="28" cy="33" r="10"/>'],
+ ['체중·체형 영향','#ffe8e3','#963f3b','#f08a7a',
+  '<g transform="translate(78 64)" fill="#fa9785">'+repeat(8,i=>'<ellipse cy="-31" rx="14" ry="26" transform="rotate('+i*45+')"/>')+'<circle r="20" fill="#ffe8e3"/><circle r="14" fill="#ffbd49"/></g>'],
+ ['일상 지장','#def3f8','#236277','#51aec7',
+  '<circle cx="72" cy="24" r="20" fill="#fff"/><path fill="#89d0dc" d="M0 80Q20 31 47 31T95 80Z"/><path fill="#4eabc5" stroke="#def3f8" stroke-width="4" d="M36 83Q70 28 106 28V85Z"/><path fill="#77c7d9" d="M74 81Q85 58 103 56V81Z"/>']
+]
+const tileStyle=i=>'--wash:'+pieces[i][1]+';--tone:'+pieces[i][2]+';--accent:'+pieces[i][3]
+const motif=i=>'<svg viewBox="0 0 100 80" aria-hidden="true">'+pieces[i][4]+'</svg>'
+const mini=(n=6)=>'<span class="mini" aria-hidden="true">'+repeat(6,i=>'<i class="'+(i<n?'':i===n?'current':'waiting')+'" style="'+tileStyle(i)+'"></i>')+'</span>'
+let graphView=false
+function mosaicCard(w,p){
+ const heading='<div class="title">'+mini()+'<h2>나의 회복 모자이크'+exampleTag()+'</h2></div>'
+ if(!w)return card(heading+'<div class="empty">'+mini(0)+muted('지난 7일의 경험을 기록하면<br>여섯 조각이 모여 나의 모자이크가 돼요.')+action('week','첫 기록 시작하기','tint')+'</div>','chart')
+ const toggle=action('view',graphView?'조각 보기':icon('chart')+'그래프 보기','switchView')
+ const tiles='<div class="quilt">'+pieces.map(([label],i)=>
+   '<button class="piece" data-do="piece:'+i+'" aria-haspopup="dialog" aria-label="'+metrics[i]+' '+esc(value(w,i))+' 자세히 보기" style="'+tileStyle(i)+'"><span>'+label+'</span><b>'+esc(value(w,i))+'</b>'+motif(i)+'</button>').join('')+'</div>'
+ const hint=w.d!==day()?range(w.d):graphView?'여섯 영역의 기록을 한눈에 볼 수 있어요.':p?'조각을 눌러 이전 기록과 비교해 보세요.':'조각을 눌러 기록을 살펴보세요.'
+ return card(pair(heading,toggle)+(graphView?radar(w,p):tiles)+'<div class="quiltFoot"><span class="small">'+hint+'</span>'+more('detail:0','자세히 보기')+'</div>','chart')
+}
+function showPiece(i){
+ const w=latest(),p=prior(w)
+ const summary='<div class="fragment" style="'+tileStyle(i)+'"><small>'+range(w.d)+'</small><strong>'+esc(value(w,i))+'</strong>'+motif(i)+'</div>'
+ const comparison=p?pair('<span class="muted">'+(isLast(w,p)?'지난주':'이전 기록')+' · '+range(p.d)+'</span>','<b>'+esc(value(p,i))+'</b>'):muted('기간이 겹치지 않는 이전 기록이 생기면 여기에서 비교할 수 있어요.')
+ const kind=i===3&&w.types.length?muted('기록한 행동 · '+esc(w.types.join(', '))):''
+ modal(metrics[i]+' '+exampleTag(),warning(w)+muted(weeklyQuestions[i])+summary+kind+comparison+action('detail:0','전체 프로파일 보기'+icon('arrow'),'tint'))
+}
+function radar(w,p){
+ const point=(i,r)=>[213+Math.sin(i*Math.PI/3)*r,134-Math.cos(i*Math.PI/3)*r]
+ const polygon=r=>repeat(6,i=>point(i,r).join(',')+' ')
+ const graph=(r,prev)=>{
+ const pts=r.v.map((v,i)=>point(i,96*Math.min(1,v/[7,7,5,5,4,4][i])))
+ let color=prev?'#adbace':'#467bf3'
+ return `<polygon points="${pts.join(' ')}" fill="${color}" fill-opacity="${prev?.08:.19}" stroke="${color}" stroke-width="${prev?2:2.6}" ${prev?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`+pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${prev?3.1:4.7}" fill="${color}" stroke="white" stroke-width="1.5"/>`).join('')
+ }
+ return `<figure><svg class="radar" viewBox="0 0 426 268" role="img" aria-label="${metrics.map((m,i)=>m+' '+value(w,i)).join(', ')}">
+ ${repeat(5,i=>`<polygon points="${polygon(96-i*19.2)}" stroke="#dae2ef" fill="${i%2?'white':'#f7faff'}"/>`)}
+ ${repeat(6,i=>`<path d="M213 134L${point(i,96)}" stroke="#dce4ee"/>`)}
+ ${p?graph(p,true):''}${graph(w,false)}
+ ${['제한 생각','식사 제한','통제상실','보상행동','체중·체형 영향','일상 지장'].map((m,i)=>{let [x,y]=point(i,120);return `<text x="${x}" y="${y+5}" text-anchor="${i%3===0?'middle':i<3?'start':'end'}" font-size="15" font-weight="550" fill="#495a74">${m}</text>`}).join('')}</svg></figure>
+ <div class="legend"><span><i></i>${w.d===day()?'이번 주':short(w.d)+' 기록'}</span>${p?`<span><i></i>${isLast(w,p)?'지난주':'이전 기록'}</span>`:''}</div>`
+}
+function recommendation(w,p){
+ if(!w)return [4,'기록 전에도 나에게 소중한 것들을 돌아볼 수 있어요.']
+ const [think,meal,loss,comp,set]=w.v
+ if(p&&p.v[1]>meal&&p.v[3]>comp&&p.v[4]>=3&&set>=3)return [4,'두 기록을 비교하면 식사 제한과 보상행동은 줄었고, 체중·체형이 자기평가에 미치는 영향은 여전히 커요.']
+ if(loss&&comp)return [2,'같은 주에 통제상실과 보상행동을 모두 기록했어요. 두 경험이 이어졌는지 먼저 살펴봐요.']
+ if(comp&&!loss)return [3,'통제상실 경험 없이 보상행동을 기록했어요. 진료에서 나눌 이야기를 정리해 볼 수 있어요.']
+ if(loss)return [1,'먹는 양과 관계없이 조절하기 어렵다고 느낀 순간을 기록했어요.']
+ if(meal||think)return [0,meal?'식사를 거르거나 양을 줄인 날이 있었어요.':'섭취를 줄여야 한다는 생각이 든 날이 있었어요.']
+ return [4,set?'체중이나 체형이 자신을 평가하는 데 영향을 주었다고 기록했어요.':'언제든 나에게 중요한 가치를 살펴볼 수 있는 활동이에요.']
+}
+const risk=(w,ini)=>w?.types?.some(v=>types.slice(0,2).includes(v))||ini?.types?.some(v=>types.slice(0,2).includes(v))||ini?.change==='빠르게 줄었어요'||ini?.limit==='섭취량을 크게 줄였어요'||w?.v?.[1]===7
+const safety='<strong>몸 상태를 먼저 확인해 주세요.</strong>섭취량이 크게 줄었거나 체중이 빠르게 줄었을 때, 구토나 약물 오용이 있을 때는 활동보다 의료진의 평가가 우선이에요. 가능한 한 빨리 의료진에게 알리고 진료를 받아 주세요. 지금 몸 상태가 위급하다면 즉시 가까운 응급실이나 현지 응급 서비스에 도움을 요청하세요.'
+const warning=(w=latest(),ini=db().initial)=>risk(w,ini)?`<div class="notice">${safety}</div>`:''
+function initialBanner(){return action(db().initial?'summary':'initial','<span class="badge">'+icon('pen')+'</span><div class="txt"><h3>'+(db().initial?'처음 작성한 기록':'MOSAIC이 처음이라면')+'</h3>'+muted(db().initial?'처음 돌아본 식사 경험과 어려움을 확인해요.':'초기 문항으로 평소 식사 경험과 어려움을 정리해 보세요.')+'</div>'+icon('right'),'wide banner card')}
+function home(){
+ const w=latest(),p=w&&prior(w),[i]=recommendation(w,p),done=w&&!isDemo()&&w.d===day()
+ return (risk(w,db().initial)?warning()+'<div style="height:18px"></div>':'')+`<section class="hero">${hillArt()}<div class="welcome"><div class="row date">${icon('calendar')}${range(day())}</div>
+ <h1>${done?'이번 주 기록을<br>남겼어요':'이번 주는<br>어떻게 지냈나요?'}</h1>
+ <p>${done?'여섯 조각에 담긴 이번 주의 나를 만나보세요.':'지난 7일의 식사와 마음을 여섯 조각에 담아봐요.'}</p>
+ <div class="row">${action(done?'detail:0':'week',(done?'내 프로파일 보기':'주간 기록 시작하기')+icon('arrow'))}${done?'':'<span class="time s16">'+icon('clock')+'약 2분</span>'}</div></div></section>
+ <div class="grid">
+ ${mosaicCard(w,p)}
+ ${card(pair(title('spark','추천 회복 활동'),more('activities','전체 보기'))+art(i)+'<h3>'+titles[i]+'</h3>'+muted(desc[i])+action('act:'+i,'활동 시작하기'+icon('arrow'),'go'),'feature')}
+ </div>`+initialBanner()
+}
+function comparison(w,p){
+ if(!p)return '이 기록에는 현재 경험만 표시해요. 서로 겹치지 않는 두 기간의 기록이 있으면 변화를 비교해요.'
+ let changes=[1,3].map(i=>metrics[i]+' '+value(p,i)+' → '+value(w,i))
+ return (isLast(w,p)?'지난주와':short(p.d)+' 기록과')+' 비교한 변화예요.<br>'+changes.join('<br>')+'<br>체중·체형의 영향 '+value(p,4)+' → '+value(w,4)
+}
+const lines=list=>'<div class="copy">'+list.filter(Boolean).map(esc).join('\n')+'</div>'
+function weekLines(w){
+ return [range(w.d),...metrics.map((m,i)=>m+'  ·  '+value(w,i)),w.types.length?'보상행동 종류  ·  '+w.types.join(', '):'',w.hard&&'가장 힘들었던 경험  ·  '+w.hard,w.context?.length?'직전 경험  ·  '+w.context.join(', '):'',w.ready&&'그 영역의 준비도  ·  '+w.ready,w.target&&'먼저 다룰 영역  ·  '+w.target]
+}
+function choiceActivity(w,recommended){
+ const other=[0,1,3,4][focus.indexOf(w.target)]
+ if(other===undefined||other===recommended)return ''
+ return '<div class="break"></div>'+muted('먼저 다루고 싶다고 고른 영역의 활동이에요.')+action('act:'+other,titles[other]+icon('arrow'),'go')
+}
+function details(){
+ let w=db().weeks[detailIndex],p=prior(w),[i,reason]=recommendation(w,p)
+ let previous=db().acts.find(a=>a.d<=day(-7,w.d)&&!a.review)
+ return narrow(intro('나의 회복 프로파일 '+exampleTag(),w.d.slice(0,4)+'년 '+range(w.d))+warning(w)+
+ card(`<h2 class="stepTitle">${mini()}여섯 영역의 기록</h2><table class="tbl"><thead><tr><th>경험</th>${p?'<th>'+short(p.d)+'까지</th>':''}<th>${short(w.d)}까지</th></tr></thead><tbody>${metrics.map((m,j)=>'<tr><th><i class="swatch" style="'+tileStyle(j)+'"></i>'+m+'</th>'+(p?'<td>'+value(p,j)+'</td>':'')+'<td>'+value(w,j)+'</td></tr>').join('')}</tbody></table>`+
+ (w.types.length?'<p class="muted" style="margin-top:12px">보상행동 · '+esc(w.types.join(', '))+'</p>':'')+'<br>'+note(comparison(w,p))+'<br><p class="small">홈 그래프는 일수는 7일, 횟수는 5회 이상, 정도는 ‘매우 많이’를 바깥선으로 표시해요. 각 축은 단위가 다르며 면적은 심각도나 진단 점수를 뜻하지 않아요.</p>')+
+ card('<h2>내가 선택한 방향</h2><br>'+lines(weekLines(w).slice(8).some(Boolean)?weekLines(w).slice(8):['선택 문항을 건너뛰었어요.'])+muted('준비도는 가장 힘들었던 영역에 대한 답이에요. 도움은 준비도와 관계없이 요청할 수 있어요.')+choiceActivity(w,i))+
+ (previous?card('<h3>지난 활동은 어땠나요?</h3>'+muted(titles[previous.i])+action('review:'+db().acts.indexOf(previous),'돌아보기','go')):'')+
+ card('<div class="stack">'+title('spark','추천 회복 활동')+'<h3>'+titles[i]+'</h3>'+muted(reason)+row(action('act:'+i,'활동 시작하기'+icon('arrow'))+action('activities','다른 활동 보기','outline'))+'</div>')+
+ row(action('medical','진료용 요약 보기','outline')+action('history','내 기록 보기','outline')+(!isDemo()&&w.d===day()?action('week','기록 수정','link'):'')))
+}
+function activities(){
+ const w=latest(),[pick,reason]=recommendation(w,w&&prior(w))
+ return narrow(intro('회복 활동 '+exampleTag(),'지금 마음이 가는 활동을 직접 골라도 좋아요.')+warning()+note('<b>'+titles[pick]+' 활동을 추천해요.</b><br>'+reason)+[pick,...titles.map((_,i)=>i).filter(i=>i!==pick)].map(i=>action('act:'+i,art(i)+'<div>'+(i===pick?tag('이번 주 추천'):'')+'<h3>'+titles[i]+'</h3>'+muted(desc[i])+'</div>'+icon('right'),'card activity')).join(''))
+}
+const weeklyQuestions=['섭취량을 줄여야 한다는 생각이 든 날은 며칠인가요?','실제로 식사를 거르거나 양을 줄인 날은 며칠인가요?','먹는 동안 스스로 조절하기 어렵다고 느낀 적은 몇 번인가요?','먹은 것을 만회하려고 한 행동이 있었나요?','체중이나 체형이 자신을 평가하는 데 얼마나 영향을 주었나요?','섭식 문제로 일상생활에 얼마나 지장이 있었나요?']
+const none='없었어요'
+function opts(k,values,multi=false,cls=''){
+ const obj=page==='activity'?activityDraft:draft
+ return `<div class="opts ${cls}">${values.map((v,i)=>`<button class="opt" data-choose="${k}" data-value="${esc(v)}" data-multi="${+multi}" aria-pressed="${multi?!!obj[k]?.includes(v):obj[k]===v}">${esc(v)}</button>`).join('')}</div>`
+}
+const promptText=s=>'<div class="prompt">'+s+'</div>'
+const question=(s,content)=>'<div class="question">'+promptText(s)+content+'</div>'
+function field(k,label,ph='',num=false){
+ const val=esc((page==='activity'?activityDraft:draft)[k])
+ return `<label class="field">${label}${num?`<div><input autocomplete="off" type="number" min="0" step="1" inputmode="numeric" data-field="${k}" value="${val}" placeholder="횟수">회</div>`:`<textarea autocomplete="off" spellcheck="false" maxlength="600" rows="2" data-field="${k}" placeholder="${esc(ph)}">${val}</textarea>`}</label>`
+}
+function typesQ(weekly){
+ let show=draft.types?.length&&!draft.types.includes(none)
+ return question(weekly?weeklyQuestions[3]:'먹은 것을 만회하려고 한 행동이 있었나요?',muted('해당하는 것을 모두 선택해 주세요. 통제상실 경험과 관계없이 답해요.')+opts('types',[none,...types],true)+(show?field('comp',weekly?'지난 7일간 전체 횟수':'최근 7일간 전체 횟수','',true):''))
+}
+function weeklyQ(){
+ let n=position
+ if(n<2)return question(weeklyQuestions[n],muted(n?'생각에 그친 날은 제외하고 골라 주세요.':'실제로 줄이지 않은 날도 포함해요.')+opts('q'+n,Array.from({length:8},(_,i)=>i+'일'),false,'days'))
+ if(n===2)return question(weeklyQuestions[n],muted('먹은 양과 상관없이 떠올려 보세요. 없었다면 0을 입력해 주세요.')+field('loss','지난 7일간 횟수','',true))
+ if(n===3)return typesQ(true)
+ if(n<6)return question(weeklyQuestions[n],(n===5?muted('학업, 일, 관계에 미친 영향을 떠올려 보세요.'):'')+opts('q'+n,levels))
+ if(n===6)return question('이번 주에 가장 힘들었던 경험은 무엇인가요?',opts('hard',focus))+(draft.hard?question('그 직전에 어떤 감정이나 상황이 있었나요?',muted('여러 개를 골라도 좋아요.')+opts('context',contexts,true)):'')
+ return (draft.hard?question('그 경험에 대해 변화를 시도할 준비가 어느 정도 되었나요?',muted('가장 힘들었던 경험 · '+esc(draft.hard))+opts('ready',readiness)):'')+question('가장 먼저 다루고 싶은 영역은 무엇인가요?',muted('가장 힘들었던 경험과 달라도 괜찮아요.')+opts('target',focus))
+}
+const initKeys=['limit','change','fear','body','control','amount','types','period','pain']
+const yn=['네','아니요','잘 모르겠어요']
+function initialQ(){
+ switch(position){
+ case 0:return question('최근 식사량을 제한한 적이 있나요?',opts('limit',[none,'가끔 줄였어요','섭취량을 크게 줄였어요']))+question('최근 체중에 변화가 있었나요?',opts('change',['빠르게 줄었어요','조금 줄었어요','비슷해요','늘었어요','잘 모르겠어요']))
+ case 1:return question('체중이 늘어날까 봐 얼마나 두려웠나요?',opts('fear',levels))+question('체중이나 체형이 자신을 평가하는 데 얼마나 영향을 주었나요?',opts('body',levels))
+ case 2:return question('최근 먹는 동안 조절하기 어려웠던 경험이 있나요?',opts('control',yn))+(draft.control==='네'?question('그중 한 장면을 떠올려 보세요. 그때 먹은 양이 비슷한 상황에서 대부분의 사람이 먹는 양보다 분명히 많았나요?',opts('amount',yn)+field('loss','최근 7일간 조절이 어려웠던 횟수','',true)):'')
+ case 3:return typesQ(false)
+ default:return question('식사와 관련한 어려움이 얼마나 이어졌나요?',opts('period',['어려움이 없었어요','한 달 미만','1~3개월','3개월 이상','잘 모르겠어요']))+question('이 경험으로 얼마나 힘들었나요?',opts('pain',levels))
+ }
+}
+function survey(){
+ const init=page==='initial',n=position,total=init?5:8,last=n===total-1
+ const progress=init?'초기 문항':'<span class="stepTitle">'+mini(n)+(n<6?pieces[n][0]:'선택 문항')+'</span>'
+ const warn=risk(null,draft)||draft.q1==='7일'
+ return narrow(intro(init?'처음 돌아보기':'주간 기록',init?'식사 경험을 정리하는 자체 예시 문항이에요. K-EDDS 채점이나 진단은 제공하지 않아요.':range(draft.d)+' · 지난 7일을 기준으로 답해 주세요.')+
+ card(pair('<b class="blue">'+progress+'</b>','<span class="muted">'+(n+1)+' / '+total+'</span>')+'<div class="progress"><div style="width:'+((n+1)/total*100)+'%"></div></div>'+
+ (warn?'<div class="notice">'+safety+'</div><br>':'')+(init?initialQ():weeklyQ())+
+ '<div class="error" id="error" role="alert"></div><div class="bottom">'+action(n?'prev':'home',icon('left')+(n?'이전':'홈'),'link')+row((n>=6?action('skip','건너뛰기','link'):'')+action('next',(last?init?'요약 보기':'프로파일 보기':'다음')+icon('arrow')))+'</div>')+
+ '<p class="small">'+(keep?'결과를 보면 이 브라우저에 기록이 남아요.':'결과는 이 페이지에서만 유지돼요. 새로고침하거나 닫으면 사라져요.')+' 언제든 중단해도 괜찮아요.</p>')
+}
+function invalid(){
+ const validNumber=(k,min=0)=>/^\d+$/.test(draft[k])&&Number.isSafeInteger(+draft[k])&&+draft[k]>=min
+ const comp=()=>!draft.types?.length?'경험을 선택해 주세요.':!draft.types.includes(none)&&!validNumber('comp',1)?'전체 횟수를 1 이상의 정수로 입력해 주세요.':''
+ let n=position
+ if(n===3)return comp()
+ if(page==='initial'){
+ const required=[['limit','change'],['fear','body'],draft.control==='네'?['control','amount']:['control'],[],['period','pain']][n]
+ if(required.some(k=>!draft[k]))return '각 문항에서 답을 골라 주세요.'
+ if(n===2&&draft.control==='네'&&!validNumber('loss'))return '최근 7일간 횟수를 0 이상의 정수로 입력해 주세요.'
+ }else{
+ if(n===2&&!validNumber('loss'))return '횟수를 0 이상의 정수로 입력해 주세요.'
+ if([0,1,4,5].includes(n)&&!draft['q'+n])return '답을 하나 골라 주세요.'
+ }
+ return ''
+}
+function advance(skip=false){
+ let init=page==='initial',error=invalid()
+ if(error){$('error').textContent=error;return}
+ if(skip)for(let k of position===6?['hard','context','ready']:['ready','target'])delete draft[k]
+ if(position<(init?4:7)){position++;render();return}
+ const a=draft
+ if(a.types.includes(none)){a.types=[];a.comp='0'}
+ if(init){if(a.control!=='네'){delete a.loss;delete a.amount}
+ a.d=day();personal.initial=a;page='summary'
+ }else{
+ a.v=[parseInt(a.q0),parseInt(a.q1),+a.loss,+a.comp,levels.indexOf(a.q4),levels.indexOf(a.q5)]
+ personal.weeks=[a,...personal.weeks.filter(p=>p.d!==a.d)]
+ detailIndex=0;page='detail'
+ }
+ draft=null;persist();render()
+}
+function startSurvey(kind){
+ if(isDemo()){demo=-1;toast('예시와 분리된 내 기록 모드로 전환했어요.')}
+ const prev=kind==='week'?(latest()?.d===day()?latest():null):personal.initial
+ draft=prev?JSON.parse(JSON.stringify(prev)):{d:day()}
+ if(prev&&!draft.types.length)draft.types=[none]
+ position=0;page=kind;render()
+}
+function initialLines(a){
+ return [a.d,...['식사 제한','체중 변화','체중 증가에 대한 두려움','자기평가에 미친 영향','통제상실 경험','같은 장면에서 분명히 많은 양','보상행동','지속 기간','관련 고통'].map((m,i)=>{let k=initKeys[i];return a[k]?m+'  ·  '+(k==='types'?(a.types.join(', ')||none):a[k])+((i===4&&a.loss)||(i===6&&a.types.length)?' (최근 7일 '+(i===4?a.loss:a.comp)+'회)':''):''})]
+}
+function summary(){
+ let a=db().initial
+ return narrow(intro('초기 기록 요약','직접 남긴 응답이에요. 상담이나 진료 때 보여줄 수 있어요.')+warning(latest(),a)+card(lines(initialLines(a)))+row(action('week','주간 기록 시작하기')+action('initial','수정하기','outline')+action('print','인쇄','outline')))
+}
+function historyView(){
+ let data=db()
+ return narrow(intro('내 기록 '+exampleTag(),isDemo()?'가상 사례를 보고 있어요. 내 기록과는 별개로 유지돼요.':keep?'이 브라우저에 보관한 기록이에요.':'페이지를 새로고침하거나 닫으면 기록이 사라져요.')+
+ (isDemo()?action('mode','사례 또는 모드 바꾸기','tint'):'')+warning()+
+ card('<div class="stack">'+pair('<h2>주간 기록</h2>',action('week','주간 기록하기','go'))+(data.weeks.map((w,i)=>action('detail:'+i,w.d.slice(0,4)+'년 '+range(w.d)+icon('right'),'choice')).join('')||muted('아직 주간 기록이 없어요.'))+'</div>')+
+ card('<div class="stack">'+pair('<h2>활동 기록</h2>',more('activities','활동 보기'))+(data.acts.map((a,i)=>action('saved:'+i,'<div>'+titles[a.i]+'<div class="small">'+a.d+'</div></div>'+icon('right'),'choice')).join('')||muted('회복 활동을 마치면 여기에 모여요.'))+'</div>')+initialBanner())
+}
+const links=['같은 장면에서 이어졌어요','별개의 장면이었어요','잘 모르겠어요']
+const actLabels={scene:'떠오르는 상황',reason:'식사를 방해한 점',context:'직전 상황과 느낌',feeling:'몸과 마음의 느낌',link:'두 경험의 관계',pressure:'만회해야 한다고 느낀 것',separateLoss:'통제상실을 느낀 장면',separateComp:'보상행동이 있었던 장면',worry:'직전의 걱정',types:'행동 종류',pattern:'반복 양상',body:'몸 상태',value:'중요한 영역',plan:'다음에 해 볼 일',support:'대처 문장이나 도움을 요청할 사람',reflection:'나에게 갖는 의미',request:'전문가에게 전하고 싶은 말'}
+const actLines=a=>[...Object.entries(actLabels).map(([k,l])=>a[k]?.length?l+'  ·  '+(Array.isArray(a[k])?a[k].join(', '):a[k]):''),a.review&&'활동 돌아보기  ·  '+a.review].filter(Boolean)
+function activity(){
+ const a=activityDraft,w=db().weeks[a.idx],rec=recommendation(w,w&&prior(w))
+ let s=''
+ if(act===0)s=field('scene','최근 식사를 거르거나 줄인 장면을 떠올려 볼까요?','언제, 어디서 있었던 일인가요?')+field('reason','무엇이 식사를 어렵게 했나요?','일정이 겹쳤거나 식후 불안이 걱정되었을 수 있어요.')+field('plan','다음에는 어떤 도움이 필요할까요?','시간을 확보할 방법이나 도움을 요청할 사람을 적어 보세요.')+muted('치료 중이라면 전문가와 합의한 계획을 따를 때 어려웠던 점을 적어 보세요.')
+ if(act===1)s=question('조절하기 어려웠던 순간 직전에는 어떤 일이 있었나요?',opts('context',contexts,true))+field('feeling','몸과 마음에서 무엇을 느꼈나요?','잘 모르겠다고 남겨도 괜찮아요.')+field('plan','다음에 해 보고 싶은 행동 한 가지는 무엇인가요?')
+ if(act===2)s=question('같은 장면에서 통제상실을 느낀 뒤 보상행동을 했나요?',opts('link',links))+(a.link===links[0]?field('pressure','먹고 난 뒤 무엇을 만회해야 한다고 느꼈나요?'):a.link?field('separateLoss','통제상실을 느낀 장면')+field('separateComp','보상행동이 있었던 장면'):'')+(a.link?field('support','다음에 부담이 들 때 다시 볼 말이나 연락할 사람을 적어 볼까요?'):'')
+ if(act===3)s=field('worry','그 행동을 하고 싶어지기 직전, 가장 걱정된 것은 무엇이었나요?')+question('어떤 행동이 있었나요?',opts('types',types,true))+field('pattern','얼마나 자주, 얼마 동안 반복되었나요?')+question('몸 상태는 어땠나요?',opts('body',['특별한 불편 없음','어지러움','무기력함','두근거림','기타','잘 모르겠어요']))+field('request','진료 때 알리고 싶은 내용')
+ if(act===4)s=field('scene','오늘 내 몸에 대한 생각이 나 자신 전체에 대한 평가로 이어진 순간이 있었나요?','떠오르는 장면이 있으면 적어 보세요.')+question('나에게 소중한 영역을 하나 골라 보세요.',opts('value',['관계','배움','취미','그 밖의 가치']))+field('plan','그 영역에서 해 볼 작은 행동은 무엇인가요?',({'관계':'친구의 안부를 물어보기','배움':'관심 있던 글을 한 편 읽기','취미':'좋아하는 곡을 연주하기'})[a.value]||'나를 위해 할 수 있는 일 한 가지')+field('reflection',a.value==='관계'?'오늘 나는 그 관계에 어떤 기여를 했나요?':'이 경험이 나에게 어떤 의미가 있을까요?')
+ return narrow(intro(titles[act]+' '+exampleTag(),desc[act])+ (warning(a)||warning(w))+
+ card((rec[0]===act?note('추천 이유 · '+rec[1]):'')+art(act)+s+'<div id="error" role="alert" class="error"></div><div class="bottom">'+action('activities','다른 활동','link')+action('saveAct',act===3?'진료용 요약 만들기':'활동 기록 남기기')+'</div>')+
+ muted(isDemo()?'예시 활동은 새로고침하면 사라져요. 개인적인 내용은 내 기록 모드에서 적어 주세요.':'편한 만큼만 적어 주세요. 활동 기록은 내 기록에서 볼 수 있어요.'))
+}
+function mode(){
+ modal('기록 모드 선택',action('switch:-1','내 기록 모드'+(!isDemo()?icon('check'):icon('right')),'choice '+(!isDemo()?'active':''))+'<div class="break" style="margin:4px 0"></div><h3>예시 프로파일</h3>'+muted('기획안의 다섯 가상 사례예요. 예시와 내 기록은 서로 섞이지 않아요.')+cases.map((s,i)=>action('switch:'+i,(i+1)+'. '+s+(i===demo?icon('check'):icon('right')),'choice '+(i===demo?'active':''))).join(''))
+}
+function settings(){
+ modal('개인정보 및 저장',note(keep?'이 브라우저에 내 기록을 보관 중이에요.':'현재 페이지에서만 기록해요. 새로고침하거나 닫으면 내용이 사라져요.')+muted('응답은 서버에 전송하지 않아요. 저장을 켜면 민감한 내용이 이 브라우저에 암호화 없이 남아 같은 기기를 쓰는 사람이 볼 수 있어요. 공용 기기에서는 저장을 피하세요.')+action(keep?'disable':'enable',keep?'저장 끄기 및 저장본 삭제':'이 브라우저에 내 기록 저장하기','tint')+action('clear','개인 기록 모두 지우기','outline danger')+more('help','MOSAIC 도움말'))
+}
+function saved(i){
+ let a=db().acts[i]
+ modal((a.i===3?'진료용 요약':titles[a.i])+' '+exampleTag(),warning(a)+muted(a.d)+lines(actLines(a))+(a.review?'':action('review:'+i,'활동 돌아보기','tint'))+action('history','내 기록 보기','outline'))
+}
+function render(top=true){
+ header()
+ $('app').innerHTML=({home,detail:details,activities,activity,history:historyView,summary,week:survey,initial:survey})[page]()
+ document.title=page==='home'?'MOSAIC · 나의 회복 기록':($('app').querySelector('h1')?.textContent||'회복 기록')+' · MOSAIC'
+ if(top){window.scrollTo(0,0);$('app').focus({preventScroll:true})}
+}
+function choose(el){
+ let {choose:k,value:v,multi}=el.dataset
+ let a=page==='activity'?activityDraft:draft
+ const changed=a[k]!==v
+ if(+multi){
+ let list=a[k]||[]
+ a[k]=list.includes(v)?list.filter(x=>x!==v):v===none?[none]:[...list.filter(x=>x!==none),v]
+ }else a[k]=v
+ if(k==='link'){if(v===links[0]){delete a.separateLoss;delete a.separateComp}else delete a.pressure}
+ if(k==='hard'&&changed){delete a.ready;delete a.context}
+ render(false)
+ Array.from(document.querySelectorAll('[data-choose]')).find(e=>e.dataset.choose===k&&e.dataset.value===v)?.focus({preventScroll:true})
+}
+document.addEventListener('input',e=>{let k=e.target.dataset.field;if(k){(page==='activity'?activityDraft:draft)[k]=e.target.value;if($('error'))$('error').textContent=''}})
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.choose){choose(b);return}
+ if(!b.dataset.do)return
+ let [cmd,arg]=b.dataset.do.split(':'),i=Number(arg)
+ if($('modal').open)$('modal').close()
+ switch(cmd){
+ case 'close':return
+ case 'view':graphView=!graphView;render(false);document.querySelector('.switchView').focus({preventScroll:true});return
+ case 'piece':return showPiece(i)
+ case 'home':case 'history':case 'activities':case 'summary':page=cmd;break
+ case 'mode':return mode()
+ case 'switch':demo=i;page='home';break
+ case 'settings':return settings()
+ case 'help':return modal('MOSAIC 이용 안내',muted('주간 기록에서 최근 7일의 경험을 돌아보고 나에게 맞는 활동을 골라 보세요. 예시 모드에서는 다섯 개의 가상 사례를 살펴볼 수 있어요.')+muted('이 앱은 설계 검토용 예시예요. 초기 문항은 K-EDDS를 대체하지 않으며 추천 기준은 검증된 진단이나 치료 지침이 아니에요.')+'<div class="notice">'+safety+'</div><a href="https://www.nice.org.uk/guidance/ng69/chapter/recommendations#physical-health-assessment-monitoring-and-management-for-eating-disorders" target="_blank" rel="noreferrer noopener">의료 평가 안내 근거 · NICE NG69 ↗</a>')
+ case 'enable':keep=true;if(persist())toast('내 기록을 이 브라우저에 저장했어요.');return
+ case 'disable':case 'clear':return modal('기록을 지울까요?',muted(cmd==='clear'?'내 주간 기록, 초기 응답, 활동 기록을 모두 삭제하고 저장을 꺼요. 되돌릴 수 없어요.':'저장된 내 기록을 지우고 현재 페이지에만 남겨요.')+action('delete:'+cmd,'삭제하기','outline danger')+action('close','취소','tint'))
+ case 'delete':
+ try{localStorage.removeItem(key)}catch{if(keep)return toast('저장본 삭제에 실패했어요. 브라우저 설정을 확인해 주세요.')}
+ keep=false
+ if(arg==='clear'){personal=empty();draft=null;activityDraft={};page='home';toast('개인 기록을 삭제했어요.')}else return toast('브라우저 저장을 껐어요.')
+ break
+ case 'week':case 'initial':if(page===cmd)return;return startSurvey(cmd)
+ case 'prev':position--;break
+ case 'next':case 'skip':return advance(cmd==='skip')
+ case 'detail':detailIndex=i;page='detail';break
+ case 'medical':{let w=db().weeks[detailIndex];return modal('진료용 요약 '+exampleTag(),warning(w)+lines(weekLines(w))+muted('본인이 기록한 내용이에요. 진료 시 이 화면을 보여줄 수 있어요.'))}
+ case 'print':return window.print()
+ case 'act':{
+ act=i;let idx=page==='detail'?detailIndex:0
+ activityDraft={i,d:day(),idx}
+ if(i===3)activityDraft.types=[...(db().weeks[idx]?.types||[])]
+ page='activity';break}
+ case 'saveAct':
+ for(let k in activityDraft)if(typeof activityDraft[k]==='string')activityDraft[k]=activityDraft[k].trim()
+ if(!actLines(activityDraft).length){$('error').textContent='남기고 싶은 내용을 한 가지 이상 선택하거나 적어 주세요.';return}
+ db().acts.unshift(activityDraft);if(!isDemo())persist();page='history';render();return saved(0)
+ case 'saved':return saved(i)
+ case 'review':return modal('활동 돌아보기',muted(titles[db().acts[i].i]) +lines(actLines(db().acts[i]))+'<h3>시도할 기회가 있었나요?</h3>'+['아직 기회가 없었어요','기회는 있었지만 시도하지 않았어요','시도했지만 도움이 되지 않았어요','조금 도움이 됐어요','많이 도움이 됐어요'].map(s=>action('feedback:'+i,s,'choice')).join(''))
+ case 'feedback':db().acts[i].review=b.textContent;if(!isDemo())persist();render(false);return toast('돌아본 내용을 기록했어요.')
+ default:return
+ }
+ render()
+})
+render()
+</script></body></html>
